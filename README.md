@@ -61,6 +61,8 @@ If `anomaly?` is truthy and an anomaly is returned by a step the whole pipeline 
 
 It is also possible to redefine what an anomaly is by passing a config predicate, `anomaly?`, so that client code can have its own representation of an anomaly as data.
 
+Note on short-circuiting: only an error *thrown* by a step (caught and routed to `on-exception`) or a returned value that `anomaly?` classifies as an anomaly stops the pipeline. A synchronous processor that merely *returns* an error value — for example a `js/Error` or an `ex-info` that `anomaly?` does not recognize — is treated as a normal result: the value is assoc-in'd at the step's `:path` and execution continues, ending in `on-success`. This behaviour was noted in issue #29 (reported by @arichiardi); pass a custom `:anomaly?` predicate if you want such returned values to short-circuit.
+
 The following section describes the parameters `fonda/execute` accepts.
 
 ## Parameters
